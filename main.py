@@ -13,13 +13,23 @@ EXCUSE = (
     "balcony in a towel, waving at a neighbor who just waved back."
 )
 
+GATE_MAX_CHARS = 120
+
+
+def checked_excuse() -> str:
+    """Return the excuse, refusing anything the gate would reject."""
+    line = EXCUSE.strip()
+    if not line or "\n" in line or len(line) > GATE_MAX_CHARS:
+        raise ValueError("excuse must be one line within the gate")
+    return line
+
 
 def main() -> None:
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     entry_path = os.path.join(output_dir, "entry.txt")
     with open(entry_path, "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE + "\n")
+        handle.write(checked_excuse() + "\n")
 
 
 if __name__ == "__main__":
